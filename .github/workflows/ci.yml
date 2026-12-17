@@ -1,0 +1,11 @@
+name: CI
+on: [push, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Lint with ShellCheck
+        run: shellcheck monitor.sh test.sh
+      - name: Run tests
+        run: ./test.sh
